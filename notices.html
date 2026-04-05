@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Notices – NMIET GFM</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg,#eff6ff 0%,#dbeafe 50%,#bfdbfe 100%); }
+        .page-hero { background: linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; text-align:center; padding:60px 24px; }
+        .page-hero h1 { font-size:42px; font-weight:800; margin-bottom:10px; }
+        .page-hero p { font-size:18px; opacity:.9; }
+        .nc-container { max-width:960px; margin:0 auto; padding:48px 20px; }
+        .nc-toolbar { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:32px; background:#fff; padding:18px 22px; border-radius:14px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+        .nc-search { flex:1; min-width:200px; padding:10px 14px; border:2px solid #bfdbfe; border-radius:9px; font-size:14px; outline:none; transition:border-color .2s; }
+        .nc-search:focus { border-color:#2563eb; }
+        .nc-filter { padding:10px 14px; border:2px solid #bfdbfe; border-radius:9px; font-size:14px; background:#fff; cursor:pointer; outline:none; }
+        .nc-post-btn { padding:10px 20px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; border:none; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px; transition:opacity .2s; }
+        .nc-post-btn:hover { opacity:.88; }
+        .notice-card { background:#fff; border-radius:16px; padding:24px 28px; margin-bottom:18px; box-shadow:0 3px 12px rgba(0,0,0,.07); border-left:5px solid #2563eb; transition:all .25s; cursor:pointer; }
+        .notice-card:hover { transform:translateX(4px); box-shadow:0 8px 24px rgba(0,0,0,.12); }
+        .notice-card.urgent { border-left-color:#ef4444; }
+        .notice-card.exam   { border-left-color:#8b5cf6; }
+        .notice-card.general{ border-left-color:#10b981; }
+        .notice-card.holiday{ border-left-color:#f59e0b; }
+        .nc-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+        .nc-title { font-size:17px; font-weight:700; color:#111827; }
+        .nc-badge { font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; white-space:nowrap; }
+        .nc-badge.urgent  { background:#fee2e2; color:#dc2626; }
+        .nc-badge.exam    { background:#ede9fe; color:#5b21b6; }
+        .nc-badge.general { background:#d1fae5; color:#065f46; }
+        .nc-badge.holiday { background:#fef3c7; color:#92400e; }
+        .nc-body { font-size:14px; color:#374151; line-height:1.7; margin-bottom:12px; }
+        .nc-meta { display:flex; gap:16px; font-size:12px; color:#9ca3af; flex-wrap:wrap; }
+        .nc-meta span { display:flex; align-items:center; gap:4px; }
+        .nc-empty { text-align:center; padding:60px; color:#9ca3af; font-size:16px; }
+        /* Modal */
+        .nc-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9999; justify-content:center; align-items:center; padding:16px; backdrop-filter:blur(4px); }
+        .nc-overlay.active { display:flex; }
+        .nc-modal { background:#fff; border-radius:18px; width:100%; max-width:540px; max-height:92vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,.2); animation:nc-in .25s ease; }
+        @keyframes nc-in { from{transform:translateY(20px) scale(.97);opacity:0} to{transform:none;opacity:1} }
+        .nc-mhead { padding:18px 22px 14px; border-bottom:1.5px solid #f3f4f6; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:#fff; border-radius:18px 18px 0 0; }
+        .nc-mhead h3 { margin:0; font-size:17px; font-weight:700; }
+        .nc-mclose { background:#f3f4f6; border:none; border-radius:8px; width:32px; height:32px; cursor:pointer; font-size:17px; display:flex; align-items:center; justify-content:center; color:#6b7280; }
+        .nc-mclose:hover { background:#fee2e2; color:#dc2626; }
+        .nc-mbody { padding:20px 22px; }
+        .nc-fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+        .nc-fg label { font-size:13px; font-weight:600; color:#374151; }
+        .nc-fg input,.nc-fg textarea,.nc-fg select { padding:10px 12px; border:1.5px solid #d1d5db; border-radius:8px; font-size:14px; outline:none; font-family:inherit; transition:border-color .2s; }
+        .nc-fg input:focus,.nc-fg textarea:focus,.nc-fg select:focus { border-color:#2563eb; }
+        .nc-fg textarea { resize:vertical; min-height:90px; }
+        .nc-mfoot { padding:14px 22px 18px; border-top:1.5px solid #f3f4f6; display:flex; justify-content:flex-end; gap:10px; }
+        .nc-cancel { padding:10px 18px; border:1.5px solid #d1d5db; border-radius:8px; background:#fff; font-size:14px; font-weight:600; cursor:pointer; }
+        .nc-submit { padding:10px 22px; border:none; border-radius:8px; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-back">← Back to Home</a>
+        <h1 class="nav-title">Important Notices</h1>
+        <div></div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>📢 Important Notices</h1>
+    <p>Stay up to date with official circulars and announcements from NMIET</p>
+</div>
+
+<div class="nc-container">
+    <div class="nc-toolbar">
+        <input class="nc-search" id="ncSearch" type="text" placeholder="🔍  Search notices…">
+        <select class="nc-filter" id="ncFilter">
+            <option value="all">All Categories</option>
+            <option value="urgent">Urgent</option>
+            <option value="exam">Exam</option>
+            <option value="general">General</option>
+            <option value="holiday">Holiday</option>
+        </select>
+        <button class="nc-post-btn" onclick="openModal()"><i class="fas fa-plus"></i> Post Notice</button>
+    </div>
+    <div id="noticeList"></div>
+</div>
+
+<!-- Post Modal -->
+<div class="nc-overlay" id="ncModal" onclick="if(event.target===this)closeModal()">
+    <div class="nc-modal">
+        <div class="nc-mhead">
+            <h3><i class="fas fa-bullhorn" style="color:#2563eb;margin-right:8px;"></i>Post a Notice</h3>
+            <button class="nc-mclose" onclick="closeModal()">✕</button>
+        </div>
+        <div class="nc-mbody">
+            <div class="nc-fg"><label>Title</label><input id="nTitle" placeholder="Notice title…"></div>
+            <div class="nc-fg"><label>Category</label>
+                <select id="nCat"><option value="general">General</option><option value="urgent">Urgent</option><option value="exam">Exam</option><option value="holiday">Holiday</option></select>
+            </div>
+            <div class="nc-fg"><label>Content</label><textarea id="nBody" placeholder="Write the full notice here…"></textarea></div>
+            <div class="nc-fg"><label>Posted By</label><input id="nAuthor" placeholder="Department / Authority"></div>
+        </div>
+        <div class="nc-mfoot">
+            <button class="nc-cancel" onclick="closeModal()">Cancel</button>
+            <button class="nc-submit" onclick="postNotice()">Post Notice</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer"><div class="footer-top">© Copyright 2026 | <strong>NMIET Institute</strong> | All Rights Reserved</div></footer>
+<script src="scroll-to-top.js"></script>
+<script>
+const NC_KEY = 'gfm_notices';
+const DEFAULTS = [
+    {id:1,title:'End Semester Examination Schedule – May 2026',cat:'exam',body:'The End Semester Examination for all branches will commence from 5th May 2026. Students must carry their hall tickets. Practical examinations begin from 28th April 2026. Detailed timetable available on the institute notice board.',author:'Examination Cell',date:'2026-04-01'},
+    {id:2,title:'Holiday: Dr. Ambedkar Jayanti – 14th April 2026',cat:'holiday',body:'The institute will remain closed on 14th April 2026 on account of Dr. B.R. Ambedkar Jayanti. All scheduled classes, labs, and activities stand cancelled for the day.',author:'Administration',date:'2026-04-05'},
+    {id:3,title:'URGENT: Fee Submission Deadline Extended',cat:'urgent',body:'The last date for submission of semester fees has been extended to 15th April 2026. Students who have not yet paid are requested to do so immediately to avoid late fine. Contact the accounts section for any queries.',author:'Accounts Department',date:'2026-04-04'},
+    {id:4,title:'Industrial Visit – IT & CSE Students (3rd Year)',cat:'general',body:'An industrial visit to Infosys Pune SEZ is scheduled for 18th April 2026. Interested students must register with their respective class mentors by 10th April. Limited seats available – first come, first served.',author:'IT Department',date:'2026-04-03'},
+    {id:5,title:'Workshop: AI & Machine Learning Bootcamp',cat:'general',body:'A two-day hands-on workshop on "AI & ML with Python" will be conducted on 22–23 April 2026 in the IT Lab. Guest speaker: Dr. Rohan Kulkarni (Google India). Registration open via the college ERP portal.',author:'IT Department',date:'2026-04-02'},
+];
+
+function load() { try { return JSON.parse(localStorage.getItem(NC_KEY)) || DEFAULTS; } catch(e){ return DEFAULTS; } }
+function save(d) { localStorage.setItem(NC_KEY, JSON.stringify(d)); }
+const LABELS = {urgent:'🚨 URGENT',exam:'📝 EXAM',general:'📋 GENERAL',holiday:'🏖️ HOLIDAY'};
+
+function render() {
+    const q   = document.getElementById('ncSearch').value.toLowerCase();
+    const flt = document.getElementById('ncFilter').value;
+    const items = load().filter(n => {
+        if (flt !== 'all' && n.cat !== flt) return false;
+        return !q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q);
+    });
+    const list = document.getElementById('noticeList');
+    if (!items.length) { list.innerHTML = '<div class="nc-empty">📋 No notices found.</div>'; return; }
+    list.innerHTML = items.map(n => `
+        <div class="notice-card ${n.cat}">
+            <div class="nc-top">
+                <div class="nc-title">${n.title}</div>
+                <span class="nc-badge ${n.cat}">${LABELS[n.cat]||n.cat}</span>
+            </div>
+            <div class="nc-body">${n.body}</div>
+            <div class="nc-meta">
+                <span><i class="fas fa-user"></i>${n.author}</span>
+                <span><i class="fas fa-calendar"></i>${n.date}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function openModal() { document.getElementById('ncModal').classList.add('active'); }
+function closeModal() { document.getElementById('ncModal').classList.remove('active'); }
+function postNotice() {
+    const title = document.getElementById('nTitle').value.trim();
+    const body  = document.getElementById('nBody').value.trim();
+    if (!title||!body) { alert('Title and content are required.'); return; }
+    const items = load();
+    items.unshift({id:Date.now(),title,cat:document.getElementById('nCat').value,body,author:document.getElementById('nAuthor').value.trim()||'Staff',date:new Date().toISOString().split('T')[0]});
+    save(items); closeModal(); render();
+}
+
+document.getElementById('ncSearch').addEventListener('input', render);
+document.getElementById('ncFilter').addEventListener('change', render);
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Clubs – NMIET GFM</title>
+    <link rel="stylesheet" href="shared-styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg,#fffbeb 0%,#fef3c7 50%,#fde68a 100%); }
+        .page-hero { background: linear-gradient(135deg,#d97706,#b45309); color:#fff; text-align:center; padding:60px 24px; }
+        .page-hero h1 { font-size:42px; font-weight:800; margin-bottom:10px; }
+        .page-hero p  { font-size:18px; opacity:.9; }
+        .cl-container { max-width:1100px; margin:0 auto; padding:48px 20px; }
+        .cl-toolbar { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:32px; background:#fff; padding:18px 22px; border-radius:14px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+        .cl-search { flex:1; min-width:200px; padding:10px 14px; border:2px solid #fde68a; border-radius:9px; font-size:14px; outline:none; transition:border-color .2s; }
+        .cl-search:focus { border-color:#d97706; }
+        .cl-filter { padding:10px 14px; border:2px solid #fde68a; border-radius:9px; font-size:14px; background:#fff; cursor:pointer; outline:none; }
+        .cl-login-btn { padding:10px 20px; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; border:none; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px; transition:opacity .2s; }
+        .cl-login-btn:hover { opacity:.88; }
+        .cl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+        .cl-card { background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.08); transition:all .25s; cursor:pointer; }
+        .cl-card:hover { transform:translateY(-6px); box-shadow:0 16px 36px rgba(0,0,0,.13); }
+        .cl-card-top { padding:24px 22px 16px; text-align:center; }
+        .cl-emoji { font-size:48px; display:block; margin-bottom:10px; }
+        .cl-name { font-size:19px; font-weight:800; color:#111827; margin-bottom:4px; }
+        .cl-tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 12px; border-radius:20px; margin-bottom:10px; }
+        .cl-tag.tech    { background:#dbeafe; color:#1e40af; }
+        .cl-tag.cultural{ background:#fce7f3; color:#9d174d; }
+        .cl-tag.sports  { background:#d1fae5; color:#065f46; }
+        .cl-tag.social  { background:#fef3c7; color:#92400e; }
+        .cl-desc { font-size:13.5px; color:#6b7280; line-height:1.6; }
+        .cl-card-body { padding:0 22px 16px; }
+        .cl-info-row { display:flex; align-items:center; gap:8px; font-size:12.5px; color:#4b5563; margin-bottom:6px; }
+        .cl-info-row i { color:#d97706; width:14px; text-align:center; }
+        .cl-card-footer { padding:14px 22px 18px; border-top:1.5px solid #f3f4f6; display:flex; justify-content:space-between; align-items:center; }
+        .cl-join-btn { padding:8px 18px; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; transition:opacity .2s; }
+        .cl-join-btn.joined { background:#10b981; cursor:default; }
+        .cl-members { font-size:12px; color:#9ca3af; }
+        /* Admin panel */
+        .cl-admin-panel { background:#fff; border-radius:16px; padding:28px; margin-bottom:32px; box-shadow:0 4px 16px rgba(0,0,0,.08); display:none; }
+        .cl-admin-panel.visible { display:block; }
+        .cl-panel-title { font-size:18px; font-weight:700; color:#111827; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+        .cl-add-btn2 { padding:10px 20px; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; border:none; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; }
+        /* Modal */
+        .cl-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9999; justify-content:center; align-items:center; padding:16px; backdrop-filter:blur(4px); }
+        .cl-overlay.active { display:flex; }
+        .cl-modal { background:#fff; border-radius:18px; width:100%; max-width:520px; max-height:92vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,.2); animation:cl-in .25s ease; }
+        @keyframes cl-in { from{transform:translateY(20px) scale(.97);opacity:0} to{transform:none;opacity:1} }
+        .cl-mhead { padding:18px 22px 14px; border-bottom:1.5px solid #f3f4f6; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:#fff; border-radius:18px 18px 0 0; }
+        .cl-mhead h3 { margin:0; font-size:17px; font-weight:700; }
+        .cl-mclose { background:#f3f4f6; border:none; border-radius:8px; width:32px; height:32px; cursor:pointer; font-size:17px; display:flex; align-items:center; justify-content:center; color:#6b7280; }
+        .cl-mclose:hover { background:#fee2e2; color:#dc2626; }
+        .cl-mbody { padding:20px 22px; }
+        .cl-fg { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+        .cl-fg label { font-size:13px; font-weight:600; color:#374151; }
+        .cl-fg input,.cl-fg textarea,.cl-fg select { padding:10px 12px; border:1.5px solid #d1d5db; border-radius:8px; font-size:14px; outline:none; font-family:inherit; }
+        .cl-fg input:focus,.cl-fg textarea:focus,.cl-fg select:focus { border-color:#d97706; }
+        .cl-fg textarea { resize:vertical; min-height:80px; }
+        .cl-mfoot { padding:14px 22px 18px; border-top:1.5px solid #f3f4f6; display:flex; justify-content:flex-end; gap:10px; }
+        .cl-cancel { padding:10px 18px; border:1.5px solid #d1d5db; border-radius:8px; background:#fff; font-size:14px; font-weight:600; cursor:pointer; }
+        .cl-submit { padding:10px 22px; border:none; border-radius:8px; background:linear-gradient(135deg,#d97706,#b45309); color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+        .cl-login-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:10000; justify-content:center; align-items:center; padding:16px; backdrop-filter:blur(4px); }
+        .cl-login-overlay.active { display:flex; }
+        .cl-login-box { background:#fff; border-radius:18px; padding:32px; width:100%; max-width:400px; box-shadow:0 24px 60px rgba(0,0,0,.2); text-align:center; animation:cl-in .25s ease; }
+        .cl-login-box h3 { margin:0 0 6px; font-size:20px; font-weight:800; }
+        .cl-login-box p { font-size:14px; color:#6b7280; margin-bottom:20px; }
+        .cl-login-box input { width:100%; padding:11px 14px; border:1.5px solid #d1d5db; border-radius:9px; font-size:14px; outline:none; margin-bottom:12px; box-sizing:border-box; }
+        .cl-login-box input:focus { border-color:#d97706; }
+        .cl-login-box .cl-submit { width:100%; margin-top:4px; font-size:15px; padding:12px; }
+        .cl-err { color:#dc2626; font-size:13px; margin-bottom:10px; min-height:20px; }
+        .logged-bar { background:#fff; border-radius:12px; padding:12px 18px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+        .logged-bar span { font-size:14px; font-weight:600; color:#111827; }
+        .logout-btn { padding:8px 16px; background:#fee2e2; color:#dc2626; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-back">← Back to Home</a>
+        <h1 class="nav-title">College Clubs</h1>
+        <div></div>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>🏆 College Clubs</h1>
+    <p>Join, explore, and manage college clubs — Technical, Cultural, Sports & Social</p>
+</div>
+
+<div class="cl-container">
+
+    <div id="loggedBar" class="logged-bar" style="display:none">
+        <span id="loggedName">Clubs Admin</span>
+        <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+
+    <div class="cl-toolbar">
+        <input class="cl-search" id="clSearch" type="text" placeholder="🔍  Search clubs…">
+        <select class="cl-filter" id="clFilter">
+            <option value="all">All Categories</option>
+            <option value="tech">Technical</option>
+            <option value="cultural">Cultural</option>
+            <option value="sports">Sports</option>
+            <option value="social">Social</option>
+        </select>
+        <button class="cl-login-btn" id="adminLoginBtn" onclick="openLoginBox()"><i class="fas fa-user-shield"></i> Clubs Admin</button>
+        <button class="cl-login-btn" id="addClubBtn" style="display:none" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Club</button>
+    </div>
+
+    <div class="cl-grid" id="clGrid"></div>
+</div>
+
+<!-- Admin Login -->
+<div class="cl-login-overlay" id="clLoginBox" onclick="if(event.target===this)closeLoginBox()">
+    <div class="cl-login-box">
+        <div style="font-size:42px;margin-bottom:8px;">🔐</div>
+        <h3>Clubs Admin Login</h3>
+        <p>Enter admin credentials to manage clubs</p>
+        <input type="email" id="clEmail" placeholder="admin@nmiet.edu.in">
+        <input type="password" id="clPass" placeholder="Password">
+        <div class="cl-err" id="clErr"></div>
+        <button class="cl-submit" onclick="doLogin()">Login</button>
+        <p style="margin-top:12px;font-size:12px;color:#9ca3af;">Demo: admin@nmiet.edu.in / admin123</p>
+    </div>
+</div>
+
+<!-- Add Club Modal -->
+<div class="cl-overlay" id="clModal" onclick="if(event.target===this)closeModal()">
+    <div class="cl-modal">
+        <div class="cl-mhead">
+            <h3><i class="fas fa-plus-circle" style="color:#d97706;margin-right:8px;"></i>Add New Club</h3>
+            <button class="cl-mclose" onclick="closeModal()">✕</button>
+        </div>
+        <div class="cl-mbody">
+            <div class="cl-fg"><label>Club Name</label><input id="cName" placeholder="e.g. CodeBits Club"></div>
+            <div class="cl-fg"><label>Category</label>
+                <select id="cCat"><option value="tech">Technical</option><option value="cultural">Cultural</option><option value="sports">Sports</option><option value="social">Social</option></select>
+            </div>
+            <div class="cl-fg"><label>Description</label><textarea id="cDesc" placeholder="What does this club do?"></textarea></div>
+            <div class="cl-fg"><label>Emoji Icon</label><input id="cEmoji" placeholder="e.g. 💻" maxlength="4"></div>
+            <div class="cl-fg"><label>Coordinator</label><input id="cCoord" placeholder="Faculty coordinator name"></div>
+            <div class="cl-fg"><label>Meeting Schedule</label><input id="cSchedule" placeholder="e.g. Every Friday 4PM"></div>
+        </div>
+        <div class="cl-mfoot">
+            <button class="cl-cancel" onclick="closeModal()">Cancel</button>
+            <button class="cl-submit" onclick="addClub()">Add Club</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer"><div class="footer-top">© Copyright 2026 | <strong>NMIET Institute</strong> | All Rights Reserved</div></footer>
+<script src="scroll-to-top.js"></script>
+<script>
+const CL_KEY   = 'gfm_clubs';
+const MEM_KEY  = 'gfm_club_members';
+const ADMIN_CRED = {email:'admin@nmiet.edu.in',password:'admin123'};
+
+const DEFAULTS = [
+    {id:1,name:'CodeBits Club',cat:'tech',emoji:'💻',desc:'Competitive programming, hackathons, DSA practice and open-source contributions. Hosts NMIET internal coding contests.',coord:'Prof. Vivek Nagargoje',schedule:'Every Friday 5PM',members:87},
+    {id:2,name:'Robotics & IoT Club',cat:'tech',emoji:'🤖',desc:'Build and program robots, IoT devices, and embedded systems. Participates in national-level robotics competitions.',coord:'Prof. Dheeraj Patil',schedule:'Saturday 10AM',members:54},
+    {id:3,name:'Cultural Ensemble',cat:'cultural',emoji:'🎭',desc:'Classical and western music, dance, drama and street plays. Core committee for NMIET cultural fest Rhythm & Soul.',coord:'Prof. Hemlata Mane',schedule:'Wednesday 4PM',members:120},
+    {id:4,name:'Debate & Oratory Society',cat:'cultural',emoji:'🎤',desc:'Hone public speaking, debate, MUN, and journalism skills. Represents NMIET at inter-college debate circuits.',coord:'Prof. Bharti Dhote',schedule:'Tuesday 5PM',members:45},
+    {id:5,name:'Nexus Sports Club',cat:'sports',emoji:'⚽',desc:'Organises cricket, football, badminton and kabaddi teams. Manages sports facilities and inter-college tournaments.',coord:'Prof. Ajay Sonawane',schedule:'Daily 7AM',members:200},
+    {id:6,name:'Green Campus Initiative',cat:'social',emoji:'🌱',desc:'Environment sustainability drives, tree plantation, waste management and awareness campaigns on campus.',coord:'Dr. Nitin Dhawas',schedule:'1st Saturday 9AM',members:62},
+    {id:7,name:'Entrepreneurship Cell',cat:'social',emoji:'🚀',desc:'Startup ideation, mentorship sessions, investor meets, and product hackathons to foster entrepreneurial mindset.',coord:'Prof. Roshni Narkhede',schedule:'Thursday 4PM',members:78},
+];
+
+function load() { try { return JSON.parse(localStorage.getItem(CL_KEY)) || DEFAULTS; } catch(e){ return DEFAULTS; } }
+function loadMem() { try { return JSON.parse(localStorage.getItem(MEM_KEY)) || []; } catch(e){ return []; } }
+function save(d) { localStorage.setItem(CL_KEY, JSON.stringify(d)); }
+const LABELS = {tech:'Technical',cultural:'Cultural',sports:'Sports',social:'Social'};
+let isAdmin = false;
+
+function render() {
+    const q   = document.getElementById('clSearch').value.toLowerCase();
+    const flt = document.getElementById('clFilter').value;
+    const mem = loadMem();
+    const items = load().filter(c => {
+        if (flt !== 'all' && c.cat !== flt) return false;
+        return !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+    });
+    const grid = document.getElementById('clGrid');
+    if (!items.length) { grid.innerHTML = '<div style="text-align:center;padding:60px;color:#9ca3af;font-size:16px;">No clubs found.</div>'; return; }
+    grid.innerHTML = items.map(c => {
+        const joined = mem.includes(c.id);
+        return `
+        <div class="cl-card">
+            <div class="cl-card-top">
+                <span class="cl-emoji">${c.emoji||'🏅'}</span>
+                <div class="cl-name">${c.name}</div>
+                <span class="cl-tag ${c.cat}">${LABELS[c.cat]||c.cat}</span>
+                <div class="cl-desc">${c.desc}</div>
+            </div>
+            <div class="cl-card-body">
+                <div class="cl-info-row"><i class="fas fa-user-tie"></i>${c.coord}</div>
+                <div class="cl-info-row"><i class="fas fa-clock"></i>${c.schedule}</div>
+                <div class="cl-info-row"><i class="fas fa-users"></i>${c.members} members</div>
+            </div>
+            <div class="cl-card-footer">
+                <span class="cl-members">${joined?'✅ You are a member':''}</span>
+                <button class="cl-join-btn ${joined?'joined':''}" ${joined?'disabled':''} onclick="joinClub(${c.id})">
+                    ${joined ? 'Joined' : 'Join Club'}
+                </button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function joinClub(id) {
+    const items = load();
+    const club  = items.find(c=>c.id===id);
+    if (!club) return;
+    club.members++;
+    save(items);
+    const mem = loadMem();
+    mem.push(id);
+    localStorage.setItem(MEM_KEY, JSON.stringify(mem));
+    render();
+    alert('🎉 You have successfully joined '+club.name+'!');
+}
+
+function openLoginBox() { document.getElementById('clLoginBox').classList.add('active'); document.getElementById('clErr').textContent=''; }
+function closeLoginBox() { document.getElementById('clLoginBox').classList.remove('active'); }
+function doLogin() {
+    const e = document.getElementById('clEmail').value.trim();
+    const p = document.getElementById('clPass').value;
+    if (e===ADMIN_CRED.email && p===ADMIN_CRED.password) {
+        isAdmin=true; closeLoginBox();
+        document.getElementById('loggedBar').style.display='flex';
+        document.getElementById('loggedName').textContent='🔐 Clubs Admin';
+        document.getElementById('adminLoginBtn').style.display='none';
+        document.getElementById('addClubBtn').style.display='flex';
+    } else {
+        document.getElementById('clErr').textContent='Invalid credentials.';
+    }
+}
+function doLogout() {
+    isAdmin=false;
+    document.getElementById('loggedBar').style.display='none';
+    document.getElementById('adminLoginBtn').style.display='flex';
+    document.getElementById('addClubBtn').style.display='none';
+}
+
+function openAddModal() { document.getElementById('clModal').classList.add('active'); }
+function closeModal() { document.getElementById('clModal').classList.remove('active'); }
+function addClub() {
+    const name = document.getElementById('cName').value.trim();
+    const desc = document.getElementById('cDesc').value.trim();
+    if (!name||!desc) { alert('Name and description required.'); return; }
+    const items = load();
+    items.unshift({
+        id:Date.now(),name,
+        cat:document.getElementById('cCat').value,
+        emoji:document.getElementById('cEmoji').value||'🏅',
+        desc,
+        coord:document.getElementById('cCoord').value.trim()||'TBD',
+        schedule:document.getElementById('cSchedule').value.trim()||'TBD',
+        members:0
+    });
+    save(items); closeModal(); render();
+}
+
+document.getElementById('clSearch').addEventListener('input', render);
+document.getElementById('clFilter').addEventListener('change', render);
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

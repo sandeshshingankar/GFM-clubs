@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMIET - GFM Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="shared-styles.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="login.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <img src="nmiet-logo.png"
+                 alt="NMIET Logo">
+            <span>NMIET</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<header class="hero-section">
+    <img class="hero-banner"
+         src="hero-banner.png"
+         alt="IT Department Banner">
+</header>
+
+<section class="hero-text">
+    <h1>GFM Management System</h1>
+    <p>Empowering Education Through Technology</p>
+</section>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="main-container">
+    <section class="principal-section">
+    
+        <div class="section-header">
+            <h2>Institute Administration</h2>
+            <p>Director & College Clubs Administration Portal</p>
+        </div>
+    
+       <div class="principal-card-wrapper" style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:stretch;">
+    
+            <a href="Director.html" class="card-link">
+               <div class="role-card principal-card">
+                    <div class="card-photo">
+                        <img src="./principal.jpg" alt="Director">
+                    </div>
+                    <h3>Director</h3>
+                    <p>Institute level monitoring and management</p>
+                    <button class="card-btn">Director Login</button>
+                </div>
+            </a>
+
+            <a href="college-clubs.html" class="card-link">
+               <div class="role-card clubs-card" style="border-top:4px solid #f59e0b;">
+                    <div class="card-icon" style="font-size:52px;margin-bottom:8px;">🏆</div>
+                    <h3>College Clubs</h3>
+                    <p>Manage club activities, events & memberships</p>
+                    <button class="card-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);">Clubs Portal</button>
+                </div>
+            </a>
+    
+        </div>
+    
+    </section>
+
+    <section class="department-section">
+    <div class="section-header">
+        <h2>Select Department</h2>
+        <p>Choose your department to continue</p>
+    </div>
+
+    <select id="departmentSelect" class="department-dropdown">
+        <option value="">-- Select Department --</option>
+        <option value="it">Information Technology</option>
+        <option value="cse">Computer Science</option>
+        <option value="entc">E & TC</option>
+        <option value="mech">Mechanical</option>
+        <option value="aiml">AIML</option>
+    </select>
+</section>
+
+
+    <!-- ROLE SELECTION -->
+<section class="role-section" id="roleSection">
+
+    <div class="section-header">
+        <h2>Select Your Role</h2>
+        <p>Access your personalized academic management dashboard</p>
+    </div>
+
+    <div class="cards-grid disabled" id="roleCards">
+
+        <a href="hod.html" class="card-link">
+            <div class="role-card admin-card">
+                <div class="card-icon">⚙️</div>
+                <h3>HOD</h3>
+                <p>Department oversight and management</p>
+                <button class="card-btn">Enter Admin Panel</button>
+            </div>
+        </a>
+
+        <a href="faculty.html" class="card-link">
+            <div class="role-card faculty-card">
+                <div class="card-icon">👨‍🏫</div>
+                <h3>Faculty</h3>
+                <p>Manage courses and student performance</p>
+                <button class="card-btn">Access Faculty Tools</button>
+            </div>
+        </a>
+
+        <a href="student.html" class="card-link">
+            <div class="role-card student-card">
+                <div class="card-icon">🎓</div>
+                <h3>Students</h3>
+                <p>View grades and course materials</p>
+                <button class="card-btn">Student Portal</button>
+            </div>
+        </a>
+
+        <a href="parent.html" class="card-link">
+            <div class="role-card parent-card">
+                <div class="card-icon">👨‍👩‍👧‍👦</div>
+                <h3>Parent</h3>
+                <p>Monitor student progress and academic updates</p>
+                <button class="card-btn">Parent Portal</button>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+        <h2>Why Choose Our System</h2>
+        <p style="text-align:center;color:var(--text-secondary);font-size:17px;margin-bottom:36px;">Everything you need — all in one place. Click any card to explore.</p>
+
+        <div class="features-grid enhanced-features-grid">
+
+            <a href="lost-found.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#ef4444;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);">
+                        <div class="feature-icon">🔍</div>
+                    </div>
+                    <h3>Lost &amp; Found</h3>
+                    <p>Report and track lost items on campus. Easy recovery process for students and staff.</p>
+                    <span class="feature-cta">Browse Items →</span>
+                </div>
+            </a>
+
+            <a href="notices.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#3b82f6;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+                        <div class="feature-icon">📢</div>
+                    </div>
+                    <h3>Important Notices</h3>
+                    <p>Stay updated with official circulars, exam schedules, and administrative announcements.</p>
+                    <span class="feature-cta">View Notices →</span>
+                </div>
+            </a>
+
+            <a href="events.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#8b5cf6;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);">
+                        <div class="feature-icon">🎉</div>
+                    </div>
+                    <h3>Event Notifications</h3>
+                    <p>Discover upcoming fests, seminars, workshops and inter-college competitions.</p>
+                    <span class="feature-cta">See Events →</span>
+                </div>
+            </a>
+
+            <a href="college-clubs.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#f59e0b;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);">
+                        <div class="feature-icon">🏆</div>
+                    </div>
+                    <h3>College Clubs</h3>
+                    <p>Join technical, cultural, and sports clubs. Manage memberships and club activities.</p>
+                    <span class="feature-cta">Explore Clubs →</span>
+                </div>
+            </a>
+
+            <a href="student-records.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#10b981;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+                        <div class="feature-icon">📊</div>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Track attendance, grades, and academic performance with detailed visual insights.</p>
+                    <span class="feature-cta">View Records →</span>
+                </div>
+            </a>
+
+            <a href="faculty.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#0666CC;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+                        <div class="feature-icon">👨‍🏫</div>
+                    </div>
+                    <h3>Faculty Portal</h3>
+                    <p>Generate student reports, manage attendance, send announcements, and more.</p>
+                    <span class="feature-cta">Faculty Tools →</span>
+                </div>
+            </a>
+
+            <a href="unofficial-updates.html" class="feature-card-link">
+                <div class="feature-card enhanced-card" style="--card-color:#ec4899;">
+                    <div class="feature-icon-wrap" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);">
+                        <div class="feature-icon">💬</div>
+                    </div>
+                    <h3>Unofficial Updates</h3>
+                    <p>Student buzz, rumours, tips & unverified news from the campus community grapevine.</p>
+                    <span class="feature-cta">See What's Buzzing →</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>About Department of IT</h2>
+            <p>
+                The Department of Information Technology is committed to excellence
+                in education through modern technology and innovative teaching methods.
+                Our system simplifies academic management for students and faculty.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="contact">
+    <div class="footer-top">
+        © Copyright 2026 |
+        <strong>NMIET Institute</strong> |
+        All Rights Reserved |
+        SEO & Web Design by Sandesh, Khushal & Vaishnavi
+    </div>
+
+    <div class="footer-bottom">
+        <p>Our Team</p>
+
+        <div class="team-social">
+
+            <div class="member">
+                <span>Sandesh Shingankar</span>
+                <a href="https://github.com/sandeshshingankar" title="GitHub" aria-label="Sandesh's GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sandeshs-shingankar/" title="LinkedIn" aria-label="Sandesh's LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <div class="member">
+                <span>Khushal Warule</span>
+                <a href="https://github.com/KhushalWarule" title="GitHub" aria-label="Khushal's GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/khushal-warule-781329292" title="LinkedIn" aria-label="Khushal's LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <div class="member">
+                <span>Vaishnavi Kadganchi </span>
+                <a href="https://github.com/vaishnavikadganchi" title="GitHub" aria-label="Vaishnavi's GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="www.linkedin.com/in/vaishnavi-kadganchi" title="LinkedIn" aria-label="Vaishnavi's LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            <div class="member">
+                <span>Tejas Naiknaware </span>
+                <a href="https://github.com/tejasn369" title="GitHub" aria-label="Tejas GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/tejas-naiknaware/" title="LinkedIn" aria-label="Tejas LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="scroll-top" onclick="scrollToTop()" aria-label="Scroll to top">↑</button>
+</footer>
+
+<script src="scroll-to-top.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
